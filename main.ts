@@ -1,4 +1,5 @@
-const fs=require("fs"),n=fs.readdirSync("/input")[0];
-let t=fs.readFileSync("/input/"+n,"utf8"),l=t.split("\n");
-if(t.endsWith("\n"))l.pop();
-fs.writeFileSync("/output/"+n.slice(0,-3)+".out",l.map(s=>s.replace(/(.)(.)/gsu,"$2$1")).join("\n")+"\n");
+const fs = require('fs')
+const file = fs.readdirSync('/input')[0]
+const text = fs.readFileSync('/input/' + file, 'utf8')
+const result = text.replace(/([^\n])([^\n])/gu, '$2$1')
+fs.writeFileSync('/output/' + file.slice(0, -3) + '.out', result)
